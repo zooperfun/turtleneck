@@ -1,7 +1,7 @@
 {
   "name": "turtleneck",
   "version": "0.1.0-alpha.2",
-  "description": "Review usability, accessibility, and generic design patterns.",
+  "description": "Review usability, UI craft, and generic design patterns.",
   "icon": "./assets/turtle-neck.png",
   "author": {
     "name": "zooperfun"

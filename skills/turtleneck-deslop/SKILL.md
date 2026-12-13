@@ -1,6 +1,6 @@
 ---
 name: turtleneck-deslop
-description: Find AI-slop design patterns in a UI (generic gradients, card grids, template copy, decoration with no job), cut what has no purpose and make the rest specific to the product. Use for 'deslop', 'looks AI-made', 'looks generic', 'looks like every other AI app', 'make it less templated', /turtleneck-deslop.
+description: Audit a UI for AI-slop design patterns (generic gradients, card grids, template copy, decoration with no job) - decide what has no purpose and should go, and what should be made specific to the product. Reviews and proposes cuts; it does not restyle or build pages until asked. Use for 'deslop', 'looks AI-made', 'looks generic', 'looks like every other AI app', 'make it less templated', /turtleneck-deslop. Levels are lite, full (default) and ultra.
 ---
 
 # Turtleneck Deslop
@@ -14,6 +14,10 @@ Slop is design by default: what a model or template produces when nobody made a 
 - Read the brand, tokens, domain, audience and tone. Use the Figma connector for Figma links.
 - Existing brand assets are constraints, not slop. Keep them.
 - With no context, state your assumption in one line: what it is and who uses it.
+- Take the level from the request ("lite", "quick", "ultra", "deep"). Otherwise use Full.
+  - **Lite:** the named screen. The five suspects that most hurt the task or the product's identity.
+  - **Full (default):** every suspect on the screen.
+  - **Ultra:** Full, plus neighbouring screens, to find patterns repeated across the product.
 
 ## 2. Spot the suspects
 
@@ -46,7 +50,7 @@ Never cut focus indicators, labels, error and state signals, contrast, or confir
 
 ## 4. Make it specific
 
-- Before changing anything, write a three-line direction: who it's for, three concrete adjectives, and one bold move taken from the product itself (its domain, material, data, audience or brand).
+- Before changing anything, write a three-line direction: who it's for, three concrete adjectives, and one move taken from the product itself (its domain, material, data, audience or brand). Mark that move `Decision:`; the author picks the look.
 - Every choice traces back to the direction. If you can't say why a color or font fits this product, it's still a default.
 - **Swap test:** if the screen could belong to another product by changing the logo, it's still slop.
 - Use real content, or mark what the user must supply. Never invent stats or testimonials.
@@ -64,7 +68,9 @@ Never cut focus indicators, labels, error and state signals, contrast, or confir
 4. The three-line direction.
 5. `N details checked, X cut, Y merged, Z made specific. Nothing cut that carries state or accessibility.`, plus what you couldn't check.
 
-For usability problems found on the way, recommend turtleneck-review. For contrast or keyboard problems, recommend turtleneck-a11y.
+Aim for 150 words at Lite, 500 at Full, 800 at Ultra, table included. Cut words before rows. Group repeats of one pattern into one row.
+
+When a problem found on the way stops people finishing the task, name it in one line and recommend turtleneck. When it is spacing, alignment or layout, recommend turtleneck-ui.
 
 End with:
 - `Verdict: specific enough, ship.` or `Verdict: fix 1 and 3 first.`

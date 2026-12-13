@@ -23,7 +23,7 @@ Use this checklist when the user asks for a heuristic evaluation, expert review 
 9. **Help users recover from errors:** vague errors, codes, errors far from the field, no way forward, input cleared after an error.
 10. **Help and documentation:** no help where the task is hard, help that sends the user away from the task, onboarding that can't be found again.
 
-Accessibility issues found on the way: note them briefly and recommend turtleneck-a11y.
+Accessibility issues found on the way: note them briefly. The review's Access and Contrast checks cover the basics.
 
 ## Reporting with this lens
 
