@@ -21,6 +21,7 @@
 - `turtleneck-deslop` now has Lite, Full and Ultra levels and a word budget (150 / 500 / 800), like the other two skills.
 - The `turtleneck` contrast check says what to do when `node` isn't available.
 - All three skills walk the task before consulting checklists and use neutral report fields. UI ranks measured issues by their effect on the task. Review bases cognitive-load severity on the user's actual decision. Deslop checks a detail's purpose before recommending a cut.
+- `turtleneck-ui` reuses one browser session for the review and adds targeted checks when they can change a finding, its severity or its fix.
 
 ## 0.1.0-alpha.2
 
