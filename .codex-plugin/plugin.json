@@ -1,0 +1,15 @@
+{
+  "name": "turtleneck",
+  "version": "0.1.0-alpha.2",
+  "description": "Review usability, accessibility, and generic design patterns.",
+  "author": {
+    "name": "zooperfun"
+  },
+  "repository": "https://github.com/zooperfun/turtleneck",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Turtleneck",
+    "shortDescription": "Design and accessibility review",
+    "category": "Productivity"
+  }
+}

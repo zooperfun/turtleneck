@@ -23,7 +23,31 @@ You bring the screens. He brings the fixes.
 
 ### 1. Install the skills
 
-From the project you want to review, run the command for your agent. Requires Node.js 22.20 or later.
+Install the Turtleneck plugin to get all three skills.
+
+**Codex**
+
+```bash
+codex plugin marketplace add zooperfun/turtleneck
+codex plugin add turtleneck@turtleneck
+```
+
+**Claude Code**
+
+Run these as two separate commands inside Claude Code.
+
+```text
+/plugin marketplace add zooperfun/turtleneck
+```
+
+```text
+/plugin install turtleneck@turtleneck
+```
+
+<details>
+<summary>Install individual skills with the Skills CLI</summary>
+
+From the project you want to review, run the command for your agent. Requires Node.js 22.20 or later. Edit the skill names after `--skill` to choose which ones to install.
 
 **Codex**
 
@@ -43,14 +67,13 @@ npx skills add zooperfun/turtleneck \
 
 Add `--global` to install across your projects. [Skills CLI options](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add)
 
+</details>
+
 ### 2. Run a review
 
-Start a fresh session in your project with `codex` or `claude`. In Codex, type `$turtleneck` to see the skill suggestions. In Claude Code, type `/turtleneck` to see the matching commands. Then try the prompt below for your agent and replace the example path with a file in your project.
+Start a fresh session in your project with `codex` or `claude`. Type `$turtleneck` in Codex or `/turtleneck` in Claude Code and select `turtleneck-review`. Then try this prompt with a file from your project.
 
-| Agent | Prompt |
-|---|---|
-| Codex | `$turtleneck-review Review src/InviteForm.tsx. A workspace admin needs to invite a contractor who can comment but cannot edit.` |
-| Claude Code | `/turtleneck-review Review src/InviteForm.tsx. A workspace admin needs to invite a contractor who can comment but cannot edit.` |
+> Review `src/InviteForm.tsx`. A workspace admin needs to invite a contractor who can comment but cannot edit.
 
 Name **who’s using it, what they’re trying to do, and what success looks like**. Add a focus if you have one, such as mobile layout, error recovery or the wording around payment.
 

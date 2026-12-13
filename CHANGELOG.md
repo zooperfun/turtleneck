@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-alpha.2
+
+- Bundle all three skills for installation through the Turtleneck marketplace in Codex and Claude Code.
+
 ## 0.1.0-alpha.1
 
 First development snapshot ahead of the public release.

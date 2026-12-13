@@ -1,0 +1,13 @@
+{
+  "name": "turtleneck",
+  "description": "Design review skills from Turtleneck.",
+  "owner": {
+    "name": "zooperfun"
+  },
+  "plugins": [
+    {
+      "name": "turtleneck",
+      "source": "./"
+    }
+  ]
+}
