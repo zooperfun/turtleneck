@@ -123,3 +123,11 @@ Here’s what a finding can look like.
 | **What to keep** | The order summary stays in view and names exactly what the buyer will receive. |
 
 For a source-only review, browser behavior and screen reader announcements would go under **Not checked**.
+
+## Data handling
+
+Turtleneck contains Markdown skills and sends no data or telemetry of its own. Your agent processes the files, screenshots, and links you provide. If your review uses a browser or a connected service like Figma, that tool handles the pages or frames it opens under its own data policy.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
