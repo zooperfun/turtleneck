@@ -23,36 +23,12 @@ You bring the screens. He brings the fixes.
 
 ### 1. Install the skills
 
-Install the Turtleneck plugin to get all three skills.
+From the project you want to review, install Turtleneck's skills directly from GitHub with the Skills CLI. Use Node.js 22.20 or later.
 
 **Codex**
 
 ```bash
-codex plugin marketplace add zooperfun/turtleneck
-codex plugin add turtleneck@turtleneck
-```
-
-**Claude Code**
-
-Run these as two separate commands inside Claude Code.
-
-```text
-/plugin marketplace add zooperfun/turtleneck
-```
-
-```text
-/plugin install turtleneck@turtleneck
-```
-
-<details>
-<summary>Install individual skills with the Skills CLI</summary>
-
-From the project you want to review, run the command for your agent. Requires Node.js 22.20 or later. Edit the skill names after `--skill` to choose which ones to install.
-
-**Codex**
-
-```bash
-npx skills add zooperfun/turtleneck \
+npx --yes skills add zooperfun/turtleneck \
   --skill turtleneck-review turtleneck-a11y turtleneck-deslop \
   --agent codex --yes
 ```
@@ -60,18 +36,16 @@ npx skills add zooperfun/turtleneck \
 **Claude Code**
 
 ```bash
-npx skills add zooperfun/turtleneck \
+npx --yes skills add zooperfun/turtleneck \
   --skill turtleneck-review turtleneck-a11y turtleneck-deslop \
   --agent claude-code --yes
 ```
 
-Add `--global` to install across your projects. [Skills CLI options](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add)
-
-</details>
+Add `--global` to install across your projects. To install fewer skills, list only the ones you want after `--skill`. [Skills CLI options](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add)
 
 ### 2. Run a review
 
-Start a fresh session in your project with `codex` or `claude`. Type `$turtleneck` in Codex or `/turtleneck` in Claude Code and select `turtleneck-review`. Then try this prompt with a file from your project.
+Start a fresh session in your project with `codex` or `claude`. Type `$turtleneck-review` in Codex or `/turtleneck-review` in Claude Code. Then try this prompt with a file from your project.
 
 > Review `src/InviteForm.tsx`. A workspace admin needs to invite a contractor who can comment but cannot edit.
 
