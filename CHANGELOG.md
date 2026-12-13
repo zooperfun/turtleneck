@@ -17,6 +17,7 @@
 - `turtleneck-deslop` marks its suggested direction as a `Decision:` for the author.
 - Add `scripts/measure.js` to `turtleneck-ui`: run in the browser at each width, it reports the spacing, type and radius scale in use, plus elements off screen, clipped text, small targets, small text and small mobile inputs.
 - `turtleneck-ui` ships its own copy of `contrast.mjs`, so it can check a token's contrast when installed on its own.
+- `turtleneck-ui` proposes the smallest fix that fits the existing design system, gives every finding a **Done when** check, and flags broader changes that emerge during implementation.
 - `turtleneck-deslop` now has Lite, Full and Ultra levels and a word budget (150 / 500 / 800), like the other two skills.
 - The `turtleneck` contrast check says what to do when `node` isn't available.
 

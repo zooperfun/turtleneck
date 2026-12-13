@@ -56,20 +56,21 @@ Start with exactly two lines: the assumed task and what you checked (widths, ren
 
 ```
 **Assumed task:** a user sends a message. **Checked:** /compose rendered at 390 and 1280px.
-Fix first: the send button hides under the keyboard on phone.
+Fix first: keep Send visible when the sheet actions run out of room.
 
 **What to keep**
 - One 8px-step scale, used everywhere except the sheet.
 
 **Findings**
-1. **Major: Primary button sits under the keyboard on phone**
+1. **Major: The action row clips Send on phone**
    - **Where:** `Compose.tsx:88`, at 390px wide.
-   - **Measured:** button bottom is at 812px; the sheet ends at 760px.
-   - **Fix:** `.sheet` bottom padding `var(--space-4)` -> `calc(var(--space-4) + env(safe-area-inset-bottom))`. **Done when:** the button is fully visible at 390x844 with the keyboard open.
+   - **Measured:** the row needs 374px; the sheet gives it 358px.
+   - **Fix:** Reuse the wrapping action group from the settings sheet. **Done when:** both actions fit at 390px and 400px, and stay on one row at 1280px.
 ```
 
 - **Major:** layout hides or misleads the main task. **Minor:** a measured inconsistency or misalignment with no effect on the task. Put minors under **Also**, one line each, numbered on.
-- Write fixes in the system's tokens and components, not raw values. Name them. Create a new one only when nothing fits, and say so. Mark brand or system calls `Decision:`.
+- Name the smallest fix at the cause and the existing token, component, or responsive rule it can reuse. For layout, try the existing CSS or component pattern first. Add a breakpoint or component state only when the layout or interaction requires it. Mark a shared-system change or component rewrite `Decision:` and explain why it is needed.
+- Give every fix a **Done when** check, including one-line items under **Also**. For responsive issues, use the measured width, locale, or state to reproduce the issue and check a nearby size and an existing working case. Base the fix on what actually needs to fit or how the control should behave.
 - Aim for 150 words at Lite, 500 at Full, 800 at Ultra. Cut words before findings.
 
 End with:
@@ -77,4 +78,4 @@ End with:
 - **Not checked:** what you could not render or measure (widths, languages, states).
 - `Say "fix 1 and 3", "fix all" or a number to apply.` when there are findings.
 
-Review only unless the user asked for a fix. When asked, fix at the shared root, then re-measure each **Done when**.
+Review only until the user asks for fixes. A selection like `fix 1 and 2` is enough to apply those fixes within the proposed scope. Re-measure each **Done when** and report the results. If a fix turns out to need a shared-system change or component rewrite beyond that scope, raise it as a `Decision:` and continue with the other requested fixes.
