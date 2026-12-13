@@ -23,7 +23,7 @@ You bring the screens. He brings the fixes.
 
 ### 1. Install the skills
 
-From the project you want to review, install Turtleneck's skills directly from GitHub with the Skills CLI. Use Node.js 22.20 or later.
+From your project, with Node.js 22.20+:
 
 **Codex**
 
@@ -41,58 +41,50 @@ npx --yes skills add zooperfun/turtleneck \
   --agent claude-code --yes
 ```
 
-Add `--global` to install across your projects. To install fewer skills, list only the ones you want after `--skill`. [Skills CLI options](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add)
+Add `--global` to install for all projects, or list fewer skills after `--skill`. [Skills CLI options](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add)
 
 ### 2. Run a review
 
-Start a fresh session in your project with `codex` or `claude`. Type `$turtleneck` in Codex or `/turtleneck` in Claude Code. Then try this prompt with a file from your project.
+Type `$turtleneck` in Codex or `/turtleneck` in Claude Code, then say who's using the screen, what they're trying to do and what success looks like.
 
 > Review `src/InviteForm.tsx`. A workspace admin needs to invite a contractor who can comment but cannot edit.
 
-Name **who’s using it, what they’re trying to do, and what success looks like**. Add a focus if you have one, such as mobile layout, error recovery or the wording around payment.
-
-| What you share | What the review can check |
+| You share | It checks |
 |---|---|
-| Screenshot or ordered screenshots | Visual hierarchy, copy and the states you captured. |
-| Figma frame link | Layout and designed states through your agent’s Figma connector. An interactive prototype can also show the transitions it supports. |
-| UI source file | What the code does, with file and line references. |
-| Running preview URL | What happens when someone completes the task, goes back or retries after an error. |
+| Screenshots | Hierarchy, copy and the states you captured. |
+| Figma link | Layout and designed states, via your agent's Figma connector. |
+| Source file | What the code does, with file and line references. |
+| Preview URL | The real flow: completing, going back, retrying after errors. |
 
 [Input guide](skills/turtleneck/references/inputs.md)
 
 ### 3. Pick what to fix
 
-The review gives you numbered findings and leaves edits up to you. Reply with something like `Fix 1 and 3` to apply those findings to the source and recheck their **Done when** criteria.
+Findings are numbered. Reply `Fix 1 and 3` to apply them and recheck each **Done when**.
 
 ## Choose a skill
 
-| Skill | When to use it | Try asking |
+| Skill | Use it when | Try asking |
 |---|---|---|
-| [`turtleneck`](skills/turtleneck/SKILL.md) | You’re about to ship a screen or flow. Review usability, visual hierarchy, copy and accessibility basics together. | “Use turtleneck on onboarding. Can a team lead create a workspace and get to the invite step?” |
-| [`turtleneck-ui`](skills/turtleneck-ui/SKILL.md) | The flow works but the screen feels off. Check spacing, alignment, hierarchy, type and states, measured on the rendered page at phone and desktop widths. | “Use turtleneck-ui on the landing page. Check spacing and alignment at phone and desktop widths, and how the German text wraps.” |
-| [`turtleneck-deslop`](skills/turtleneck-deslop/SKILL.md) | The UI feels templated. Find redundant decoration and make the choices that stay fit the product. | “Use turtleneck-deslop on the landing page. Keep our brand assets and flag copy or decoration that could belong to any product.” |
+| [`turtleneck`](skills/turtleneck/SKILL.md) | You're about to ship. Usability, hierarchy, copy and accessibility basics. | “Use turtleneck on onboarding. Can a team lead create a workspace and reach the invite step?” |
+| [`turtleneck-ui`](skills/turtleneck-ui/SKILL.md) | It works but looks off. Spacing, alignment, type and states at phone and desktop widths. | “Use turtleneck-ui on the landing page. Check how the German text wraps on phone.” |
+| [`turtleneck-deslop`](skills/turtleneck-deslop/SKILL.md) | It looks templated. Cuts decoration with no job. | “Use turtleneck-deslop on the landing page. Keep our brand assets.” |
 
-The review checks labels, contrast, target size, focus and keyboard use, but it isn't a full WCAG audit. For a formal accessibility audit, use a dedicated tool.
+Accessibility checks cover labels, contrast, target size, focus and keyboard. Not a full WCAG audit.
+
+`turtleneck-ui` measures the rendered page at ~390px and ~1280px. From screenshots, values are marked **estimated from pixels**; from source alone, **layout not measured**. [What it checks](skills/turtleneck-ui/references/craft-checks.md)
 
 ### Review depth
 
-- **Lite** checks one screen for blockers and gives the smallest useful fixes. Ask for it on a screenshot or a single component.
-- **Full** is the default. It follows the task to its outcome and looks at the most likely failure path the input supports.
-- **Ultra** also asks whether each step, field or choice earns its place and weighs a simpler flow against known constraints.
+- **Lite**: blockers on one screen, smallest fixes.
+- **Full** (default): follows the task to its outcome and its likeliest failure.
+- **Ultra**: also asks whether each step and field earns its place.
 
-Ask for a **heuristic evaluation** to add two passes against Nielsen’s ten usability heuristics, one as a first-time user and one as a returning expert. [Heuristic review method](skills/turtleneck/references/heuristics.md)
-
-### UI checks
-
-`turtleneck-ui` measures spacing, alignment, type and wrapping from a running page or screenshots, at phone (about 390px) and desktop (about 1280px) widths. It also tries long and translated text. A bundled script reads the spacing and type scale in use and flags off-screen, clipped and undersized elements at each width. From screenshots, every value is labelled **estimated from pixels**. Given source alone, it says **layout not measured** and marks anything it finds as inferred. [What it checks](skills/turtleneck-ui/references/craft-checks.md)
+Ask for a **heuristic evaluation** to add passes against Nielsen's ten heuristics. [Method](skills/turtleneck/references/heuristics.md)
 
 ## Example review
 
-For a checkout review, give your agent the relevant file or preview URL and say what the buyer needs to do.
-
 > Use turtleneck on `checkout.html`. A returning buyer wants to subscribe to two bags of coffee a month. Check what happens if they enter an invalid card number.
-
-Here’s what a finding can look like.
 
 | | Finding |
 |---|---|
@@ -102,11 +94,7 @@ Here’s what a finding can look like.
 | **Done when** | After an invalid entry, the buyer can correct the card number and retry without retyping the delivery details. |
 | **What to keep** | The order summary stays in view and names exactly what the buyer will receive. |
 
-For a source-only review, browser behavior and screen reader announcements would go under **Not checked**.
-
 ## Example UI finding
-
-For a message composer, share a preview URL or screenshots at both widths. Here is an illustrative finding.
 
 > Use turtleneck-ui on the compose sheet. Check spacing and alignment at phone and desktop widths.
 
@@ -120,7 +108,7 @@ For a message composer, share a preview URL or screenshots at both widths. Here 
 
 ## Data handling
 
-Turtleneck contains Markdown skills and sends no data or telemetry of its own. Your agent processes the files, screenshots, and links you provide. If your review uses a browser or a connected service like Figma, that tool handles the pages or frames it opens under its own data policy.
+Turtleneck is Markdown skills only, with no telemetry. Your agent, and any browser or connector it uses (like Figma), handles what you share under its own policy.
 
 ## Credits
 
