@@ -1,15 +1,15 @@
 # Craft checks
 
-Measurable checks for the UI skill. Use the product's own scale first. These numbers are defaults for when it has none. Each check is a question plus a value to measure; a miss is a finding only if it passes the test in step 4 of the skill.
+Use after the task walkthrough. These checks are leads. Compare with the product's own scale first. Use the suggested numbers as starting points when there is no product scale, and apply the evidence test in step 4 before reporting a finding.
 
 ## Grouping and spacing
 
 - **Between-group gap is bigger than within-group gap.** A label sits closer to its own input than to the previous field (for example 8px label-to-input, 24px field-to-field). When groups have no visible divider, spacing is the only grouping signal, so equal gaps mean ambiguous grouping. Typical bands when the product has no scale: related items 8 to 16px apart, loosely related 24 to 32px, separate sections 48 to 64px.
 - **Spacing grows outward.** Innermost gaps are smallest (icon to label), then component padding, then gaps between groups, then section padding. If you can't tell the groups apart when you squint at the screenshot, the gaps are too similar.
 - **No flush edges.** Every container (page section, hero, card, panel, CTA row, toolbar) has deliberate top, bottom and side inset at phone and desktop widths. A button sitting on the bottom edge of its section, text touching a card border, or a heading glued to the top is a finding.
-- **One scale.** Gaps come from a short set of steps, about 25% apart: 4, 8, 12, 16, 24, 32, 48, 64, 96. A value that sits between two steps (13px, 20px) is drift, not a design decision.
+- **Spacing scale.** Compare gaps that serve the same purpose. If the product lacks a spacing scale, compare recurring steps and measure whether outliers change grouping or consistency.
 - **Same-type siblings match.** Cards, rows, buttons and list items of one kind share padding, gap, height and radius.
-- **No cliffs.** A crowded section next to an empty one, or a gap far larger than its neighbours with no reason, reads as a mistake. A section more than about a third empty inside its container reads as a gap, not whitespace; half empty is a defect.
+- **Large gaps.** Check whether the extra space creates useful separation, accommodates a reachable state or makes related content look disconnected.
 - **Separation by spacing first.** If spacing or a background change already groups two things, a border or divider on top is a second carrier for one job.
 - **Don't stretch to fill.** Content that needs 600px does not need to be 1200px. Sidebars, icons and avatars can be fixed; main content flexes and needs `min-width: 0`. Page gutters are about 16px on phone and 32px or more on desktop; a content max-width keeps line length in range.
 - **Scales differ between products.** Some use an 8px unit with 4px for dense UI, others the 4-step scale above, and radii run from 4/8/16 to 8/16/32. Infer the product's own and check consistency against it, not against these.
@@ -45,7 +45,7 @@ Measurable checks for the UI skill. Use the product's own scale first. These num
 
 - **Same control, one look and one behaviour.** A second style of the same control needs a reason.
 - **Nested radii are concentric:** inner radius is about outer radius minus the padding between them. Two equal radii on nested boxes make the corners look pinched.
-- **Brand colour means interactive.** A brand-coloured heading or label reads as a link. If the accent is on most elements, nothing signals what's clickable.
+- **Interactive accents.** Check whether an accent applied to both labels and controls makes them look alike. Check the other cues the product supplies, such as underlines, borders or placement.
 - **Lightest separator that works.** Shadow, border and tinted fill on every container is three carriers for one job; keep one.
 - **Shadows come from one scale,** light from above, tinted rather than pure black. A white card on a grey ground often needs no shadow.
 - **Interactive things look interactive without hover.** A signifier that exists only on hover is invisible on touch. Hover and focus changes don't shift neighbours or spill outside their container.
@@ -85,7 +85,7 @@ When a value is off, say which kind it is, and fix it at the narrowest correct l
 - **Conceptual mismatch:** the pattern differs from comparable screens in the same product. Raise it as a `Decision:`, not a pixel fix.
 - **System gap:** the system has no token or component for this, or one of its tokens breaks a floor (a 36px control, 12px body text, text under 4.5:1). Report it against the system, as a `Decision:`, and propose the addition. Don't patch the page around it.
 
-A tool or script that flags a value is evidence of a defect, not proof of one. Check it against the intent and the rendered page before reporting.
+Use a flagged value to locate what to inspect. Confirm the condition in the render and check it against the design's intent before reporting.
 
 ## Not in scope here
 

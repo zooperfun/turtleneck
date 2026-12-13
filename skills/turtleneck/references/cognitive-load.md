@@ -4,13 +4,7 @@ Use when a screen feels overwhelming, when a decision point has many options, or
 
 ## The working-memory rule
 
-People hold about four items at once. At a decision point, count the distinct options, actions or facts someone has to weigh together.
-
-| Count | Read |
-|---|---|
-| Up to 4 | Within limits |
-| 5 to 7 | Pushing it. Group them, or reveal some later |
-| 8 or more | Overloaded. People skip, mis-tap or leave |
+At a decision point, identify the options, actions or facts someone has to weigh together. Check which they need to remember, which stay visible and which can be treated as a familiar group.
 
 Applied:
 
@@ -21,7 +15,7 @@ Applied:
 
 ## Eight-point check
 
-Count the misses. 0 or 1 is low load. 2 or 3 is worth fixing soon. 4 or more is a blocker for a first-time user.
+Use the checks to locate the source of effort. Set severity from the effect on the task.
 
 - **Single focus:** the main task has no competing element.
 - **Chunking:** information comes in small groups.
@@ -34,7 +28,7 @@ Count the misses. 0 or 1 is low load. 2 or 3 is worth fixing soon. 4 or more is 
 
 ## Common failures
 
-- **Wall of options:** 10 or more choices with no grouping or recommended pick. Group them, mark a default, reveal the rest on request.
+- **Wall of options:** Where do equally prominent choices make the relevant option hard to find? Group options or surface a safe recommendation when it helps the person choose.
 - **Memory bridge:** the user must remember something from step 1 to finish step 3. Show it again at step 3.
 - **Hidden location:** people must build a mental map of where they are. Show the current place (an active state, breadcrumbs, step progress).
 - **Extra load from the design:** unclear labels, clutter, patterns that change from screen to screen. This is waste; remove it.
@@ -43,7 +37,7 @@ Count the misses. 0 or 1 is low load. 2 or 3 is worth fixing soon. 4 or more is 
 ## Defaults and conventions
 
 - **Defaults do the choosing for most people.** The pre-selected option should be the one most users want and the safest one. A default that shares data, spends money or turns on something they didn't ask for is a trust problem, not a convenience.
-- **Pick a default instead of presenting equal options.** Past about five or seven choices, decision quality drops; recommend one and group the rest.
+- **Recommend an option when the task supports one.** Where the choice depends on the person's needs, make the differences clear so they can decide.
 - **Match what people already know.** A control that works like the same control elsewhere costs no learning. A new pattern needs a visible benefit.
 
 ## Where these come from

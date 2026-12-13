@@ -15,17 +15,22 @@ A senior designer's second opinion on someone's own screen or flow: where people
 - **Lite:** the named screen. Blockers and the smallest useful fixes.
 - **Full (default):** walk the task from entry to outcome, plus the most likely failure path the evidence lets you inspect. If that path is missing, name the specific state to check.
 - **Ultra:** Full, then ask whether each step, choice or field is needed. Weigh a simpler path against known constraints.
-- For a heuristic evaluation or usability audit, also apply [the heuristic lens](references/heuristics.md).
 
 ## Evidence
 
-- Code: cite file and line. Say whether you reproduced the behavior or inferred it from source. For UI source, also run the [code checks](references/code-checks.md).
+- Code: cite file and line. Say whether you reproduced the behavior or inferred it from source.
 - Screenshot: judge the visible state. For ordered screenshots, follow the captured path and cite the relevant frames. See [inputs](references/inputs.md) for what a sequence can establish.
 - Live app: use test data. Stop before anything that sends, charges or changes real records unless the user allowed it.
 - Figma, URLs and several inputs together: see [inputs](references/inputs.md).
 - Describe user impact as likely unless you have real user evidence. Put missing evidence under **Not checked**. Treat simulated services as a scope limit unless asked to assess production readiness.
 
 ## Walk the task
+
+Follow the task as far as the evidence allows. Note what the person needs at each decision, what the interface makes clear, where friction occurs and what happens next. Walk the most likely failure path at Full and Ultra if the materials show it.
+
+## Check coverage
+
+After the walkthrough, use the relevant checks below. For UI source, run the [code checks](references/code-checks.md). For a heuristic evaluation or usability audit, apply [the heuristic lens](references/heuristics.md).
 
 - **UI:** does what stands out, looks clickable or looks grouped match the decision the user faces? Check whether secondary actions compete with the main one. For a screen that feels overwhelming or a decision with many options, see [cognitive load](references/cognitive-load.md).
 - **UX:** follow the user's intent through action, feedback and recovery. Can they tell what changed, keep their work and go on? For multi-step forms check progress and Back. When checks share one error, test each cause separately. Name every cause the message hides and what gets cleared.
@@ -35,7 +40,7 @@ A senior designer's second opinion on someone's own screen or flow: where people
 - **Trust:** consent, data use and cost shown before the user commits; defaults that share data or spend money; AI use disclosed before the first entry; no fake urgency, stats or testimonials. Wording that disagrees with behavior or with another page (FAQ, privacy, settings) is a finding.
 - **Access (Full, Ultra):** check visible labels, accessible names, target size, autofill, announced errors, visible focus, keyboard use, `lang` and `h1`. Can users identify requirements and status without color? At Lite, report access blockers only.
 - **Contrast:** for Full and Ultra, compute ratios with `node scripts/contrast.mjs <fg> <bg>` (in this skill's folder), using the actual foreground and background after style overrides. Compare unrounded values to 4.5:1 for normal text and 3:1 for essential control boundaries. Name the affected controls. Mark screenshot values as estimates. Without `node`, apply the WCAG relative-luminance formula yourself and mark the result as an estimate. If a borderline result is unverified, put it under **Not checked**.
-- **Layout (Full, Ultra, when you can see the rendered page):** check whether spacing, alignment or wrapping changes what the user reads, taps or chooses: grouping that pairs the wrong things, the main action pushed off screen, text clipped or overflowing at phone and desktop widths. Measure from computed styles or the DOM, not from source alone. Code without a render: put **layout not measured** under **Not checked**.
+- **Layout (Full, Ultra, when you can see the rendered page):** check whether spacing, alignment or wrapping changes what the user reads, taps or chooses. Follow the task through scrolling and responsive changes, and measure relevant grouping, clipping or overflow from computed styles or the DOM. Code without a render: put **layout not measured** under **Not checked**.
 - When you see spacing drift, misalignment or inconsistent components that don't change the task, name them in one line and recommend turtleneck-ui. When the look is generic or templated, recommend turtleneck-deslop.
 
 Require a concrete sequence and consequence for Major or Blocker. A possible inconvenience without demonstrated friction is Minor at most. Put task failure, lost work and unintended consequences first, then confusion and effort, then the rest.
@@ -51,24 +56,24 @@ Aim for 150 words at Lite, 600 at Full (maximum 800), 900 at Ultra. Cut words be
 Start with exactly two lines. If the user gave no task, keep **Assumed task:** even when the goal seems obvious. Only change it to **Task:** for an explicit goal.
 
 ```
-**Assumed task:** a writer saves a draft. **Checked:** editor.html, read from code, not run.
-Fix first: a failed save erases the draft.
+**[Task or Assumed task]:** [user and goal]. **Checked:** [material, scope and how checked].
+[First fix or result for the scope checked.]
 
 **What to keep**
-- The word count stays beside the editor so writers can check their limit.
+- [Observed choice and what it supports.]
 
 **Findings**
-1. **Blocker: A failed save clears the draft**
-   - **Where:** editor.html:42 clears the text before the save succeeds.
-   - **Impact:** writers lose their work if the connection drops.
-   - **Fix:** retain the draft until success and offer Retry. **Done when:** an offline save preserves every edit and retry saves it once.
+1. **[Severity and finding]**
+   - **Where:** [location, evidence and condition]
+   - **Impact:** [consequence for the task]
+   - **Fix:** [smallest effective change]. **Done when:** [observable result].
 
 **Also**
-6. Minor · editor.html:18: "OK" hides the action → "Save draft".
+[Next number]. [Severity, location, consequence, fix and Done when.]
 
-Verdict: fix 1 first.
-Not checked: mobile layout and screen reader output.
-Say "fix 1 and 3", "fix all" or a number to apply.
+Verdict: [fix priority or clean result for the scope checked].
+Not checked: [relevant limits].
+[Offer to apply fixes when present.]
 ```
 
 - Report each root cause once. When it shows in several places, list them all under one **Where**, the most consequential first.

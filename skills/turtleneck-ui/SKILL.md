@@ -5,7 +5,7 @@ description: Check whether a UI is built well - spacing, alignment, hierarchy, t
 
 # Turtleneck UI
 
-The senior designer's second pass: the flow works, so is it built well? Find where layout, spacing, type and components make the screen harder to read, scan or tap than it should be. Not taste. Not a redesign.
+Check how layout, spacing, type and components support reading, scanning and tapping. Ground craft judgments in the product and the task.
 
 Usability holes belong to `turtleneck`. Generic or decorative details belong to `turtleneck-deslop`. This skill checks craft: is each thing where, at the size and in the state, a person expects it?
 
@@ -20,21 +20,21 @@ Usability holes belong to `turtleneck`. Generic or decorative details belong to 
   - **Full (default):** phone, desktop and 320px, the stress cases, and the states you can reach.
   - **Ultra:** Full, plus neighbouring screens for consistency, dark mode if it exists, and every state the task reaches.
 
-## 2. Look at the render
+## 2. Walk the task
 
 Craft cannot be judged from source alone. Flex gaps, wrapping, and long or translated text only show up when the page is drawn.
 
-- Open the page in a browser tool if one is available (Playwright, Chrome automation), at phone (about 390px), desktop (about 1280px) and a narrow 320px for anything pushed off screen. Measure from computed styles or the DOM: gaps, padding, box edges, font sizes, radii.
-- At each width, run [scripts/measure.js](scripts/measure.js) through the browser tool's JavaScript evaluate. It returns the scale in use (each gap, padding, type size and radius with its count) and leads: elements off screen, clipped text, small targets, small text and small mobile inputs. Confirm each lead on the render before it becomes a finding, and measure anything else by hand.
-- Try the stress cases: the longest name, text 30% longer (de, ja, ko), an empty and a full list, the focus and disabled states you can reach.
+- At the widths for your review level, follow the task from entry to the visible outcome. Note what the person needs to read, choose or act on at each step, what supports that, and where the layout or interaction gets in the way. Use about 390px for phone and 1280px for desktop when no widths are given.
+- After that pass, measure relevant gaps, padding, box edges, font sizes and radii from computed styles or the DOM. If the browser supports JavaScript evaluation, run [scripts/measure.js](scripts/measure.js) at each width to surface the scale in use and leads such as off-screen elements, clipped text and small targets. Verify leads in the render before reporting them.
+- Pick stress cases that can change the task or layout, such as a breakpoint, longer text, translated copy, an empty or full list, or a reachable focus or disabled state.
 - **Screenshot only:** label every value **estimated from pixels**. Sample pixels for any size or contrast claim, and ignore drifts under 4px, which scaling or compression can cause.
 - **Code without a render:** say **layout not measured**. Review only what the code shows (tokens, classes, hardcoded values) and mark each finding as inferred.
 
-## 3. What to check
+## 3. Check coverage
 
-In this order, by how much it hurts the person using it. Each item has measurable checks in the [craft checks](references/craft-checks.md); read it when you start.
+After the walkthrough, use the [craft checks](references/craft-checks.md) to spot gaps in coverage. Rank findings by what happened in the task.
 
-1. **Layout misleads or hides:** the primary action pushed off screen or under another element; spacing that groups unrelated things or separates related ones; text clipped, overflowing or wrapping to one word per line; buttons or text touching the edge of their section or card.
+1. **Layout:** grouping, wrapping, clipping and overlap. Check whether scrolling reveals content where someone would expect it or leaves an action hard to discover or reach.
 2. **Hierarchy:** one clear thing to read or do first. Check what stands out against what matters, and whether secondary actions compete with the main one.
 3. **Rhythm and alignment:** gaps follow one scale; edges that should line up do; tight groups and generous separation between groups; icons sit on the text baseline and centre optically, not only mathematically.
 4. **Type:** a small set of sizes; same-role text looks the same everywhere; line length and line height suit the size; numbers in columns align.
@@ -52,29 +52,32 @@ Starting numbers when the product has no scale of its own (defaults, not rules):
 
 ## 5. Report
 
-Start with exactly two lines: the assumed task and what you checked (widths, rendered or estimated from pixels or source only), then the fix to make first. Then **What to keep**: one or two lines on what is built well, only if true. Then findings, most severe first, up to five in full:
+Use the fields below. Open with the task and evidence limits, then the first fix or the result if none is warranted. Use **Task** when the author supplied it and **Assumed task** when you inferred it. Include **What to keep** only when supported, and omit empty finding sections.
 
 ```
-**Assumed task:** a user sends a message. **Checked:** /compose rendered at 390 and 1280px.
-Fix first: keep Send visible when the sheet actions run out of room.
+**[Task or Assumed task]:** [user and goal]. **Checked:** [material, widths, states and how checked].
+[First fix or result for the scope checked.]
 
 **What to keep**
-- One 8px-step scale, used everywhere except the sheet.
+- [Observed choice and what it supports.]
 
 **Findings**
-1. **Major: The action row clips Send on phone**
-   - **Where:** `Compose.tsx:88`, at 390px wide.
-   - **Measured:** the row needs 374px; the sheet gives it 358px.
-   - **Fix:** Reuse the wrapping action group from the settings sheet. **Done when:** both actions fit at 390px and 400px, and stay on one row at 1280px.
+1. **[Severity and finding]**
+   - **Where:** [element, location and condition]
+   - **Measured:** [value, evidence and consequence]
+   - **Fix:** [smallest effective change]. **Done when:** [observable result].
+
+**Also**
+[Next number]. [Severity, location, measurement, fix and Done when.]
 ```
 
-- **Major:** layout hides or misleads the main task. **Minor:** a measured inconsistency or misalignment with no effect on the task. Put minors under **Also**, one line each, numbered on.
+- **Major:** a concrete layout or component problem makes a task step meaningfully harder. For content below the fold, show how its placement makes it hard to discover or reach. **Minor:** a measured craft issue with little or no effect on the task. Rank by consequence, give up to five findings in full, and put minors and remaining findings under **Also**, one line each, with numbering continued.
 - Name the smallest fix at the cause and the existing token, component, or responsive rule it can reuse. For layout, try the existing CSS or component pattern first. Add a breakpoint or component state only when the layout or interaction requires it. Mark a shared-system change or component rewrite `Decision:` and explain why it is needed.
 - Give every fix a **Done when** check, including one-line items under **Also**. For responsive issues, use the measured width, locale, or state to reproduce the issue and check a nearby size and an existing working case. Base the fix on what actually needs to fit or how the control should behave.
 - Aim for 150 words at Lite, 500 at Full, 800 at Ultra. Cut words before findings.
 
 End with:
-- `Verdict: fix 1 and 3 first.` (or `Verdict: built well, ship.`)
+- **Verdict:** fix priority or a clean result for the scope checked.
 - **Not checked:** what you could not render or measure (widths, languages, states).
 - `Say "fix 1 and 3", "fix all" or a number to apply.` when there are findings.
 

@@ -1,14 +1,14 @@
 # Copy checks
 
-Use when judging the words on a screen: labels, errors, empty states, confirmations, headings, and the text that carries trust. Quote the bad wording, say who it fails and when, and propose a replacement. Read the whole path (action, confirmation, result), not single strings. Ask before changing a factual claim, legal meaning or a term the audience really uses.
+Use when judging the words on a screen. Read the action, confirmation and result together before judging a phrase. When wording creates friction, quote it, say who it affects and when, and propose a replacement. Ask before changing a factual claim, legal meaning or a term the audience really uses.
 
 ## First read
 
 In about five seconds, can a new person say what this is, who it's for, and what to do next? Check the heading, the line under it and the main action together.
 
 - **One fact first.** For each state, decide the one fact the user needs now, the action next, and any context that changes the decision. Everything else is secondary.
-- **Say each idea once.** If the heading already explains the state, the intro must add something or go. Repeated headings, intros, helper text and confirmations are noise.
-- **Headings say something.** "Welcome" and "Overview" tell nobody anything. A heading names what the section lets the person do or decide.
+- **Give repeated text a job.** Check whether the repetition helps at a new step, in a different state or when the surrounding context disappears.
+- **Headings orient the reader.** Check whether the heading and nearby context identify what this section lets the person do or decide.
 - **Scannable.** Short chunks, front-loaded sentences, labels that make sense out of context ("See pricing", not "Click here").
 
 ## By component

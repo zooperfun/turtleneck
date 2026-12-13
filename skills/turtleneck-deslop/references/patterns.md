@@ -1,6 +1,6 @@
 # AI-slop patterns
 
-Suspects to scan for. Each one still has to fail the purpose test before you cut it.
+Use after the task walkthrough. These patterns are leads for the purpose test. Color, typeface, wording, layout or a person's name alone cannot establish generic design, AI authorship or a reason to cut.
 
 **Color and surface**
 - Purple, indigo or violet as the main accent with no brand reason. Purple-to-blue or pink-to-purple gradients. Gradient text on headlines.
@@ -31,8 +31,8 @@ One tell proves little; clusters and repetition are the signal. The tells move w
 - **Contrast and negation:** "It's not just X, it's Y", "Freshness isn't a slogan here", "No forms, no back-and-forth". State the positive fact once. A refusal the buyer can check is fine; a run of them is a tic.
 - **Headings:** two fragments ("Twelve rooms. Three ways to stay."), number pairs ("Four projects, four very different problems"), headings that repeat the text below, and an eyebrow label over every heading.
 - **Virtue words about ourselves:** honest, calm, quiet, actually, genuinely, truly, simply, thoughtful, intentional. A page that calls itself honest has to prove it with a fact or an admission.
-- **Invented specifics:** made-up stats ("10x faster", "99.9%", "38% fewer re-runs"), a precise time or batch number written as decoration, a strip of three or four figures under the hero, polished testimonials (always three, each a small story with a number), and "Most popular" on the middle plan.
-- **Default cast:** placeholder people and companies (John Doe, Priya, Daniel, Maya; Acme, Northwind, Kestrel, Halcyon, Lumen, Nimbus, Apex), and logo walls of nobody. Names come from the product, not from the model's defaults.
+- **Claims to verify:** look for context or a source for performance figures, testimonials and popularity badges. Say when a claim lacks support in the materials. Label it fabricated only when the evidence establishes that.
+- **Placeholders:** check for sample names, logo walls or testimonials the product materials identify as placeholders.
 - **Endings and sign-offs:** a dry one-line joke closing most paragraphs, the same joke on unrelated pages, a footer sign-off ("Made with care in…"), a brand-name metaphor run into the ground, the "found an old hardware store and kept one original detail" origin story.
 - **Badges:** "✨ New" and "Beta" with no meaning, "🚀" and emoji as bullets.
 

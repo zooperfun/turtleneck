@@ -5,9 +5,7 @@ Use this checklist when the user asks for a heuristic evaluation, expert review 
 ## Scope and passes
 
 - List 2 to 5 core tasks and go through each heuristic task by task, so nothing is skipped and two versions can be compared.
-- Make two passes and say so in the report. One evaluator finds only part of the problems.
-  1. **First-time user:** no prior knowledge, reads every label literally, does not know the jargon.
-  2. **Returning expert:** knows the product, wants speed, repeats the task daily.
+- Check first-time and returning use when both are relevant, and name the perspectives used. Base assumptions about familiarity, vocabulary and frequency on the audience and task.
 - Note where you hesitate, guess or would give up.
 
 ## The ten heuristics
@@ -34,7 +32,6 @@ Accessibility issues found on the way: note them briefly. The review's Access an
 
 | Heuristic | Findings | Worst severity |
 |---|---|---|
-| H1 Visibility of system status | 2 | Major |
-| H2 Match with the real world | 0 | none found |
+| [Heuristic] | [Count] | [Severity or none found] |
 
 - Put findings that need real users to confirm under **Not checked** with the smallest test that would settle them.

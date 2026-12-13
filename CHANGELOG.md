@@ -20,6 +20,7 @@
 - `turtleneck-ui` proposes the smallest fix that fits the existing design system, gives every finding a **Done when** check, and flags broader changes that emerge during implementation.
 - `turtleneck-deslop` now has Lite, Full and Ultra levels and a word budget (150 / 500 / 800), like the other two skills.
 - The `turtleneck` contrast check says what to do when `node` isn't available.
+- All three skills walk the task before consulting checklists and use neutral report fields. UI ranks measured issues by their effect on the task. Review bases cognitive-load severity on the user's actual decision. Deslop checks a detail's purpose before recommending a cut.
 
 ## 0.1.0-alpha.2
 
