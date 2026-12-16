@@ -1,6 +1,6 @@
 # Turtleneck
 
-**Review Figma screens and frontend code with Codex or Claude Code.**
+**Every pixel needs a reason.**
 
 Use Turtleneck to get feedback on a design before you build it or to find problems in an app you’re about to ship. Share a Figma frame, a screenshot, a source file, or a running preview.
 
