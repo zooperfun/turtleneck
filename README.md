@@ -39,6 +39,20 @@ npx --yes skills add zooperfun/turtleneck \
   --agent claude-code --yes
 ```
 
+**Antigravity**
+
+```bash
+npx --yes skills add zooperfun/turtleneck \
+  --skill turtleneck turtleneck-ui turtleneck-deslop \
+  --agent antigravity --yes
+```
+
+**Antigravity CLI (`agy`)**
+
+```bash
+agy plugin install https://github.com/zooperfun/turtleneck
+```
+
 Add `--global` to install for all projects, or list fewer skills after `--skill`. [Skills CLI options](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add)
 
 ### 2. Run a review

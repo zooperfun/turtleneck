@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add an Antigravity plugin manifest (`.antigravity-plugin/plugin.json`) so `agy plugin install` bundles all three skills. README lists the Antigravity install commands.
 - Add `NOTICE.md` and a README Credits section naming the public work the checks draw on, with licences.
 - Rename `turtleneck-review` to `turtleneck`, so `/turtleneck` (Claude Code) and `$turtleneck` (Codex) run a review directly.
 - Add `turtleneck-ui`, which checks spacing, alignment, hierarchy, type, components and states at phone and desktop widths.
