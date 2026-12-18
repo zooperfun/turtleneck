@@ -47,17 +47,17 @@ npx --yes skills add zooperfun/turtleneck \
   --agent antigravity --yes
 ```
 
-**Antigravity CLI (`agy`)**
+Add `--global` to install for all projects, or list fewer skills after `--skill`. [Skills CLI options](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add)
+
+**Antigravity CLI (`agy`)** installs all three skills as a plugin:
 
 ```bash
 agy plugin install https://github.com/zooperfun/turtleneck
 ```
 
-Add `--global` to install for all projects, or list fewer skills after `--skill`. [Skills CLI options](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add)
-
 ### 2. Run a review
 
-Open a new session in that project. Type `$turtleneck` in Codex or `/turtleneck` in Claude Code, then say who's using the screen, what they're trying to do and what success looks like.
+Open a new session in that project. Type `$turtleneck` in Codex or `/turtleneck` in Claude Code, or ask Antigravity to use turtleneck. Then say who's using the screen, what they're trying to do and what success looks like.
 
 > Review this Figma frame: [paste frame link]. Can a workspace admin tell which invite role lets a contractor comment without editing?
 
