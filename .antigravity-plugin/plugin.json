@@ -1,0 +1,13 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "turtleneck",
+  "displayName": "Turtleneck",
+  "version": "0.1.0-alpha.2",
+  "description": "Review usability, UI craft, and generic design patterns.",
+  "logo": "assets/turtle-neck.png",
+  "author": {
+    "name": "zooperfun"
+  },
+  "repository": "https://github.com/zooperfun/turtleneck",
+  "license": "MIT"
+}
